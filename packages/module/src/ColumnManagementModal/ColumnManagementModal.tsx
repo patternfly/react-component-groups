@@ -90,21 +90,13 @@ const ColumnManagementModal: FunctionComponent<ColumnManagementModalProps> = (
     const newColumns = currentColumns.map(column => {
       const matchingItem = items.find(item => item.key === column.key);
       return matchingItem
-        ? {
-          ...column,
-          isShown: matchingItem.isSelected ?? column.isShownByDefault,
-          isSticky: matchingItem.isSticky ?? column.isSticky
-        }
+        ? { ...column, isShown: matchingItem.isSelected ?? column.isShownByDefault }
         : column;
     });
     setCurrentColumns(newColumns);
   };
 
   const handleSelect = (item: ListManagerItem) => {
-    updateColumns([ item ]);
-  };
-
-  const handleStickyChange = (item: ListManagerItem) => {
     updateColumns([ item ]);
   };
 
@@ -119,11 +111,7 @@ const ColumnManagementModal: FunctionComponent<ColumnManagementModalProps> = (
       if (!originalColumn) {
         throw new Error(`Column with key ${item.key} not found`);
       }
-      return {
-        ...originalColumn,
-        isShown: item.isSelected ?? originalColumn.isShownByDefault,
-        isSticky: item.isSticky ?? originalColumn.isSticky
-      };
+      return { ...originalColumn, isShown: item.isSelected ?? originalColumn.isShownByDefault };
     });
     setCurrentColumns(newColumns);
   };
@@ -166,7 +154,6 @@ const ColumnManagementModal: FunctionComponent<ColumnManagementModalProps> = (
         columns={listManagerItems}
         ouiaId={ouiaId}
         onSelect={handleSelect}
-        onStickyChange={handleStickyChange}
         onSelectAll={handleSelectAll}
         onOrderChange={handleOrderChange}
         onSave={handleSave}

@@ -38,8 +38,6 @@ export interface ListManagerProps {
   ouiaId?: string | number;
   /** Callback when a column is selected or deselected */
   onSelect?: (column: ListManagerItem) => void;
-  /** Callback when a column's sticky state changes */
-  onStickyChange?: (column: ListManagerItem) => void;
   /** Callback when all columns are selected or deselected */
   onSelectAll?: (columns: ListManagerItem[]) => void;
   /** Callback when the column order changes */
