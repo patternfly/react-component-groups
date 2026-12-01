@@ -20,6 +20,8 @@ export interface ColumnManagementModalColumn {
   isShownByDefault: boolean;
   /** The checkbox will be disabled, this is applicable to columns which should not be toggleable by user */
   isUntoggleable?: boolean;
+  /** Keep this column at its current position when columns are reordered */
+  isSticky?: boolean;
 }
 
 /** extends ModalProps */
@@ -77,7 +79,8 @@ const ColumnManagementModal: FunctionComponent<ColumnManagementModalProps> = (
     title: column.title,
     isSelected: column.isShown,
     isShownByDefault: column.isShownByDefault,
-    isUntoggleable: column.isUntoggleable
+    isUntoggleable: column.isUntoggleable,
+    isSticky: column.isSticky
   }));
 
   const resetToDefault = () => {
@@ -122,7 +125,8 @@ const ColumnManagementModal: FunctionComponent<ColumnManagementModalProps> = (
       title: item.title,
       isShown: item.isSelected,
       isShownByDefault: item.isShownByDefault,
-      isUntoggleable: item.isUntoggleable
+      isUntoggleable: item.isUntoggleable,
+      isSticky: item.isSticky
     }));
     applyColumns(updatedColumns);
     onClose({} as KeyboardEvent);

@@ -27,6 +27,8 @@ export interface ListManagerItem {
   isShownByDefault: boolean;
   /** The checkbox will be disabled, this is applicable to columns which should not be toggleable by user */
   isUntoggleable?: boolean;
+  /** Keep this column at its current position when columns are reordered */
+  isSticky?: boolean;
 }
 
 export interface ListManagerProps {
@@ -94,13 +96,20 @@ const ListManager: FunctionComponent<ListManagerProps> = (
   };
 
   const onDrag = (_event: unknown, newOrder: DraggableObject[]) => {
-    const newColumns = newOrder.map((item: DraggableObject) => {
+    const reorderedColumns = newOrder.map((item: DraggableObject) => {
       const found = currentColumns.find(c => c.key === String(item.id));
       if (!found) {
         throw new Error(`Column with key ${item.id} not found`);
       }
       return found;
     });
+
+    // Sticky columns reserve their current positions. Reorder only the remaining columns.
+    const reorderedNonStickyColumns = reorderedColumns.filter(column => !column.isSticky);
+    let nonStickyIndex = 0;
+    const newColumns = currentColumns.map(column => (
+      column.isSticky ? column : reorderedNonStickyColumns[nonStickyIndex++]
+    ));
     setCurrentColumns(newColumns);
     onOrderChange?.(newColumns);
   };
