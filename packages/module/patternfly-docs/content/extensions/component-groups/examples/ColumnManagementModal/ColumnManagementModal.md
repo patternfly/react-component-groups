@@ -34,6 +34,8 @@ Clicking the "Manage columns" button will open the column management modal. The 
 
 When `enableDragDrop` is set to `true`, users can drag and drop columns to reorder them. The order changes are reflected both in the modal and in the table when applied. This is useful when column order matters for the user experience.
 
+Set a column's `isSticky` property to `true` to pin it to its current position. A sticky column stays where it is and no other column can be moved into that position, while the remaining columns reorder around it. In this example, the `ID` column is sticky.
+
 ```js file="./ColumnManagementModalDragDropExample.tsx"
 
 ```

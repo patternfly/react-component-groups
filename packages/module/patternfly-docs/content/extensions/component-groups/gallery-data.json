@@ -41,6 +41,9 @@
   "page-header": {
     "summary": "A page header with a title, subtitle and other optional content."
   },
+  "product-nudge": {
+    "summary": "A promotional nudge component for surfacing product offers in context."
+  },
   "responsive-actions": {
     "summary": "Displays actions in a responsive layout."
   },
@@ -64,6 +67,9 @@
   },
   "tag-count": {
     "summary": "A tag icon with a number that represents a count value."
+  },
+  "tearsheet": {
+    "summary": "A large modal that provides more space for complex workflows."
   },
   "unauthorized-access": {
     "summary": "An error screen with a no access permissions message."
