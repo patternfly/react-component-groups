@@ -51,7 +51,7 @@
     "babel-polyfill": "6.26.0",
     "chokidar": "^3.6.0",
     "concurrently": "^8.2.2",
-    "cypress": "^13.17.0",
+    "cypress": "^16.6.0",
     "eslint": "^8.57.0",
     "eslint-config-prettier": "8.10.0",
     "eslint-config-standard-with-typescript": "^23.0.0",
@@ -82,11 +82,18 @@
     "swc-loader": "0.2.6",
     "ts-jest": "29.1.5",
     "wait-on": "^7.2.0",
-    "whatwg-fetch": "^3.6.20"
+    "whatwg-fetch": "^3.6.20",
+    "sharp": "^0.35.5"
   },
   "dependencies": {
+    "@patternfly/patternfly": "^6.6.1",
     "@patternfly/react-drag-drop": "^6.6.2",
-    "@patternfly/react-tokens": "^6.0.0",
-    "sharp": "^0.34.0"
+    "@patternfly/react-tokens": "^6.0.0"
+  },
+  "peerDependencies": {
+    "victory-area": "^37.3.6",
+    "victory-axis": "^37.3.6",
+    "victory-box-plot": "^37.3.6",
+    "victory-chart": "^37.3.6"
   }
 }
