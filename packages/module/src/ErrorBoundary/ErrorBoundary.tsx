@@ -115,7 +115,7 @@ class ErrorBoundaryContent extends Component<ErrorPageProps, ErrorBoundaryState>
               <>
                 <span>{props.errorDescription}</span>
                 {this.state.error && ( 
-                  <ExpandableSection className={props.classes.expandableSectionToggle} toggleText={props.errorToggleText ? props.errorToggleText : "Show details"} data-ouia-component-id={`${ouiaId}-toggle`}>
+                  <ExpandableSection className={props.classes.expandableSectionToggle} toggleText={props.errorToggleText ? props.errorToggleText : "Show details"} ouiaId={`${ouiaId}-toggle`}>
                     <ErrorStack error={this.state.error} data-ouia-component-id={`${ouiaId}-stack`}/>
                   </ExpandableSection>
                 )}

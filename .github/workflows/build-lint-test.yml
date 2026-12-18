@@ -199,3 +199,5 @@ jobs:
         run: npm run build
       - name: Run integration tests
         run: npm run cypress:run:ci
+      - name: Run component tests
+        run: npm run cypress:run:cp

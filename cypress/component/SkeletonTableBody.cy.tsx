@@ -9,7 +9,7 @@ describe('SkeletonTableBody', () => {
   it('renders SkeletonTableBody', () => {
     const SkeletonTableExample = <SkeletonTableBody rowsCount={10} columnsCount={2} />;
     cy.mount(SkeletonTableExample);
-    cy.get('div[class="pf-v5-c-skeleton"]').should('have.length', 20);
+    cy.get('.pf-v6-c-skeleton').should('have.length', 20);
   });
 
   it('contains checkboxes when passed isSelectable', () => {
@@ -19,7 +19,7 @@ describe('SkeletonTableBody', () => {
 
   it('is expandable when passed isExpandable', () => {
     cy.mount(<SkeletonTableBody rowsCount={10} columnsCount={2} isExpandable />);
-    cy.get('.pf-v5-c-table__toggle-icon').should('have.length', 10);
+    cy.get('.pf-v6-c-table__toggle-icon').should('have.length', 10);
   });
 
   it('can be passed a selectVariant to render radio buttons', () => {

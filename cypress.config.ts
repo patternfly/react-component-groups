@@ -1,6 +1,7 @@
 import { defineConfig } from "cypress";
 
 export default defineConfig({
+  defaultBrowser: "chrome",
   e2e: {
     viewportHeight: 1024,
     viewportWidth: 1400,

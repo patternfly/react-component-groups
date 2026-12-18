@@ -16,6 +16,11 @@ const JSConfig = {
                 syntax: 'typescript',
                 tsx: true,
               },
+              transform: {
+                react: {
+                  runtime: 'automatic',
+                },
+              },
             },
           },
         },

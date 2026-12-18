@@ -26,7 +26,7 @@ describe('SkeletonTableHead', () => {
     cy.mount(SkeletonTableExample);
     cy.get('table thead tr th').should('have.length', 2);
     cy.get('table thead tr th').each((th) => {
-      cy.wrap(th).find('.pf-v5-c-skeleton').should('exist');
+      cy.wrap(th).find('.pf-v6-c-skeleton').should('exist');
     });
   });
 
