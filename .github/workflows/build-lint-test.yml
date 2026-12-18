@@ -16,7 +16,7 @@ jobs:
           fi
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
       - uses: actions/cache@v4
         id: npm-cache
         name: Cache npm deps
@@ -52,7 +52,7 @@ jobs:
           fi
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
       - uses: actions/cache@v4
         id: npm-cache
         name: Cache npm deps
@@ -89,7 +89,7 @@ jobs:
           fi
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
       - uses: actions/cache@v4
         id: npm-cache
         name: Cache npm deps
@@ -130,7 +130,7 @@ jobs:
           fi
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
       - uses: actions/cache@v4
         id: npm-cache
         name: Cache npm deps
@@ -175,7 +175,7 @@ jobs:
           fi
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
       - uses: actions/cache@v4
         id: npm-cache
         name: Cache npm deps
