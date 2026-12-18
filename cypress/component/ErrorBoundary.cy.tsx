@@ -20,7 +20,7 @@ describe('ErrorBoundary', () => {
       </ErrorBoundary>
     );
 
-    cy.get('[data-ouia-component-id="ErrorBoundary-toggle"').click();
-    cy.get('[class="pf-v5-c-expandable-section__content"]').should('contain.text', 'Error: but a welcome one');
+    cy.get('[data-ouia-component-id="ErrorBoundary-toggle"]').click();
+    cy.get('.pf-v6-c-expandable-section__content').should('contain.text', 'Error: but a welcome one');
   });
 });

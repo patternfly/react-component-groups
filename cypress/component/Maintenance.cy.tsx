@@ -6,7 +6,7 @@ describe('Maintenance', () => {
     cy.get('[data-ouia-component-id="Maintenance"]').should('exist');
     cy.get('[data-ouia-component-id="Maintenance"]').contains('Maintenance in progress');
     cy.get('[data-ouia-component-id="Maintenance-body"]').contains(
-      'We are currently undergoing scheduled maintenance and will be unavailable from 6am to 8am UTC. For more information please visit status.redhat.com.'
+      'We are currently undergoing scheduled maintenance. Thank you for understanding.'
     );
   });
 });

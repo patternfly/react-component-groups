@@ -14,8 +14,8 @@ describe('Severity', () => {
     it(`renders Severity with ${type} severity`, () => {
       cy.mount(<Severity severity={type} label={label} ouiaId={ouiaId} />);
       cy.get(`[data-ouia-component-id="${ouiaId}"]`).should('exist');
-      cy.get(`[data-ouia-component-id="${ouiaId}"]`).should('have.attr', 'title', label);
-      cy.get('span').contains(label);
+      cy.get(`[data-ouia-component-id="${ouiaId}"]`).should('have.attr', 'title', `${type} ${label}`);
+      cy.contains(label).should('exist');
     });
   });
 

@@ -1,5 +1,5 @@
+import { Button } from '@patternfly/react-core';
 import ErrorState from '../../packages/module/dist/dynamic/ErrorState';
-import { ActionButton } from '../../packages/module/dist/dynamic/ActionButton';
 
 describe('ErrorState', () => {
   it('renders the Close button', () => {
@@ -15,9 +15,9 @@ describe('ErrorState', () => {
         titleText="Sample error title"
         bodyText="Sample error description"
         customFooter={
-          <ActionButton variant="secondary" onClick={onClickSpy}>
+          <Button variant="secondary" onClick={onClickSpy}>
             Custom action
-          </ActionButton>
+          </Button>
         }
       />
     );
