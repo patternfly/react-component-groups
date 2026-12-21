@@ -46,7 +46,7 @@
     "react-dom": "^17 || ^18 || ^19"
   },
   "devDependencies": {
-    "@patternfly/documentation-framework": "^6.54.1",
+    "@patternfly/documentation-framework": "^6.56.0",
     "@patternfly/patternfly": "^6.7.0",
     "@patternfly/patternfly-a11y": "^5.1.0",
     "@patternfly/react-charts": "^8.2.1",
