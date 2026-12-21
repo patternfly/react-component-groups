@@ -50,6 +50,9 @@ export interface ColumnManagementModalProps extends Omit<ModalProps, 'ref' | 'ch
   listManagerProps?: Partial<Omit<React.ComponentProps<typeof ListManager>, 'columns' | 'onSelect' | 'onSelectAll' | 'onOrderChange' | 'onSave' | 'onCancel'>>;
 }
 
+const withShownState = (columns: ColumnManagementModalColumn[]) =>
+  columns.map(column => ({ ...column, isShown: column.isShown ?? column.isShownByDefault }));
+
 const ColumnManagementModal: FunctionComponent<ColumnManagementModalProps> = (
   { title = 'Manage columns',
     description = 'Selected categories will be displayed in the table.',
@@ -64,13 +67,11 @@ const ColumnManagementModal: FunctionComponent<ColumnManagementModalProps> = (
     listManagerProps,
     ...props }: ColumnManagementModalProps) => {
 
-  const [ currentColumns, setCurrentColumns ] = useState(() =>
-    appliedColumns.map(column => ({ ...column, isShown: column.isShown ?? column.isShownByDefault }))
-  );
+  const [ currentColumns, setCurrentColumns ] = useState(() => withShownState(appliedColumns));
 
   // Sync with appliedColumns when they change
   useEffect(() => {
-    setCurrentColumns(appliedColumns.map(column => ({ ...column, isShown: column.isShown ?? column.isShownByDefault })));
+    setCurrentColumns(withShownState(appliedColumns));
   }, [ appliedColumns ]);
 
   // Convert ColumnManagementModalColumn to ListManagerItem
@@ -132,14 +133,20 @@ const ColumnManagementModal: FunctionComponent<ColumnManagementModalProps> = (
     onClose({} as KeyboardEvent);
   };
 
+  // Discard unsaved changes so the modal shows the applied columns the next time it opens
+  const handleClose = (event: KeyboardEvent | React.MouseEvent) => {
+    setCurrentColumns(withShownState(appliedColumns));
+    onClose(event);
+  };
+
   const handleCancel = () => {
-    onClose({} as KeyboardEvent);
+    handleClose({} as KeyboardEvent);
   };
 
   return (
     <Modal
       title={title}
-      onClose={onClose}
+      onClose={handleClose}
       isOpen={isOpen}
       variant={ModalVariant.small}
       description={

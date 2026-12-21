@@ -1,5 +1,5 @@
 import '@testing-library/jest-dom'
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import ColumnManagementModal, { ColumnManagementModalColumn } from './ColumnManagementModal';
 
@@ -151,6 +151,54 @@ describe('ColumnManagementModal component', () => {
     expect(onClose).toHaveBeenCalled();
     // applyColumns should NOT be called on cancel
     expect(setColumns).not.toHaveBeenCalled();
+  });
+
+  describe('discarding changes', () => {
+    const columns: ColumnManagementModalColumn[] = [
+      { title: 'Name', key: 'name', isShownByDefault: true, isShown: true },
+      { title: 'Status', key: 'status', isShownByDefault: true, isShown: true }
+    ];
+
+    const renderDiscardModal = (isOpen: boolean) => (
+      <ColumnManagementModal
+        appliedColumns={columns}
+        applyColumns={setColumns}
+        isOpen={isOpen}
+        onClose={onClose}
+        data-testid="discard-modal"
+      />
+    );
+
+    const getStatusCheckbox = () => within(screen.getByTestId('discard-modal')).getByTestId('column-check-status');
+
+    it('should drop unsaved changes when the modal is cancelled and reopened', () => {
+      const { rerender } = render(renderDiscardModal(true));
+
+      fireEvent.click(getStatusCheckbox());
+      expect(getStatusCheckbox()).not.toBeChecked();
+
+      fireEvent.click(within(screen.getByTestId('discard-modal')).getByText('Cancel'));
+      rerender(renderDiscardModal(false));
+      rerender(renderDiscardModal(true));
+
+      expect(getStatusCheckbox()).toBeChecked();
+      expect(setColumns).not.toHaveBeenCalled();
+    });
+
+    it('should drop unsaved changes when the modal is closed with the close button', () => {
+      const { rerender } = render(renderDiscardModal(true));
+
+      fireEvent.click(getStatusCheckbox());
+      expect(getStatusCheckbox()).not.toBeChecked();
+
+      const dialog = screen.getByTestId('discard-modal').closest('[role="dialog"]') as HTMLElement;
+      fireEvent.click(within(dialog).getByRole('button', { name: 'Close' }));
+      rerender(renderDiscardModal(false));
+      rerender(renderDiscardModal(true));
+
+      expect(getStatusCheckbox()).toBeChecked();
+      expect(onClose).toHaveBeenCalled();
+    });
   });
 
   describe('enableDragDrop prop', () => {
